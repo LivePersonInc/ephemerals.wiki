@@ -19,7 +19,7 @@ You can use Ephemeral core API by adding following dependency to your Maven proj
 <dependency>
         <groupId>com.liveperson</groupId>
         <artifactId>ephemerals-core</artifactId>
-        <version>1.0.0.0</version>
+        <version>$VERSION</version>
 </dependency>
 ```
 
@@ -35,7 +35,7 @@ Kuberenetes Provider:
 <dependency>
         <groupId>com.liveperson.ephemerals</groupId>
         <artifactId>ephemerals-provider-kubernetes</artifactId>
-        <version>1.0.0.0</version>
+        <version>$VERSION</version>
 </dependency>
 ```
 
@@ -45,7 +45,7 @@ Selenium Module:
 <dependency>
         <groupId>com.liveperson.ephemerals</groupId>
         <artifactId>ephemerals-module-selenium</artifactId>
-        <version>1.0.0.0</version>
+        <version>$VERSION</version>
 </dependency>
 ```
 
