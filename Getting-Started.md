@@ -75,13 +75,14 @@ Each Deployable Ephemeral will require both `Deployer` and `DeploymentConfigurat
 
 Following our example above, following snippet will deploy a `SeleniumEphemeral` into Kubernetes Cluster and return connection endpoint in the form of a `RemoteWebDriver` instance:
 
-
 Initialize Selenium Ephemeral:
 
 ```java
-SeleniumEphemeral seleniumEphemeral = new SeleniumEphemeral.Builder(deployer,deploymentConfiguration)
-          .withDesiredCapabilities(DesiredCapabilities.firefox())
-          .build();
+SeleniumEphemeral seleniumEphemeral = new SeleniumEphemeral.Builder(new KubernetesDeploymentContext(
+                    new KubernetesDeploymentHandler.Builder(
+                            getKubernetesService())
+                            .build()))
+                    .build());
 ```
 
 Deploy and fetch endpoint:
