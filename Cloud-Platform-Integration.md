@@ -1,12 +1,12 @@
 Ephemeral instances can be launched on any cloud platform that supports our Deployment Providers.
 
-## Google Container Engine (GKE)
+# Google Container Engine (GKE)
 
 Google's Cloud Platform GKE (container engine) uses Kubernetes to manage containers cluster-wide.
 
 In order to integrate Ephemerals with GKE, you will first need setup a new container cluster using a Google Cloud account. For more details on how to setup the cluster, refer to following [instructions](http://kubernetes.io/docs/hellonode/) from Kubernetes documentation.
 
-Once a container cluster is ready, we need to get details about its Kubernetes host and then initialize KubernetesDeploymentHandler with Kubernetes host details.
+Once a container cluster is ready, we need to get details about its Kubernetes host and then initialize ```KubernetesDeploymentHandler``` with Kubernetes host details.
 
 
 ```java
@@ -32,7 +32,7 @@ By default, Ephemeral's Kubernetes Provider will use [NodePort](http://kubernete
 In such case, you will need to add a firewall rule to access any NodePort endpoint by allowing outgoing traffic for NodePort range [default: 30000-32767].
 
 ###Load Balancer
-You can choose to use LoadBalancer service type by overriding the KubernetesDeploymentConfiguration service parameter instance:
+You can choose to use [LoadBalancer](http://kubernetes.io/docs/user-guide/services/#type-loadbalancer) service type by overriding the ```KubernetesDeploymentConfiguration``` service parameter instance:
 
 ```java
 new KubernetesDeploymentContext(
@@ -43,5 +43,7 @@ new KubernetesDeploymentContext(
                             .build()))
                     .build());
 ```
+
+No firewalls rules needed in LoadBalancer service type.
 
 Ephemeral instances will now be deployed to Google's Container Engine cluster.
