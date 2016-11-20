@@ -63,7 +63,7 @@ KubernetesDeploymentHandler kubernetesDeploymentHandler  = new KubernetesDeploym
              .build()))
 ```
 
-Example of ```DeploymentConfiguration``` instance initialization:
+Example of ```KubernetesDeploymentConfiguration``` instance initialization:
 
 ```java
 DeploymentConfiguration deploymentConfiguration = new KubernetesDeploymentConfiguration.Builder()
