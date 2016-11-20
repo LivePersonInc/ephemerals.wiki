@@ -58,9 +58,12 @@ Once a Deployment Provider is used, we need to define its `DeploymentHandler` an
 Following previous example, we initialize a `KubernetesDeploymentHandler` to perform all Ephemerals' deployments using a Kubernetes-managed cluster.
 
 ```java
-Deployer deployer = new KubernetesDeployer.Builder(kubernetesClient)
-        .build();
+KubernetesDeploymentHandler kubernetesDeploymentHandler  = new KubernetesDeploymentHandler.Builder(
+             getKubernetesService())
+             .build()))
 ```
+
+Example of ```DeploymentConfiguration``` instance initialization:
 
 ```java
 DeploymentConfiguration deploymentConfiguration = new KubernetesDeploymentConfiguration.Builder()
