@@ -15,4 +15,10 @@ remoteWebDriver.get("http://yahoo.com");
 
 SeleniumEphemeral can be configured with following parameters:
 
-- `desiredCapablities`: Defines browser type to be used (Firefox, Chrome)
+- `desiredCapablities`: Defines browser type to be used
+
+| Browser Type | Desired Capabilities | 
+| ------------- |:-------------:|
+| Firefox      | DesiredCapabilities.firefox() |
+| Chrome      | DesiredCapabilities.chrome()      |
+| PhantomJS | DesiredCapabilities.phantomjs()      |
