@@ -1,6 +1,6 @@
 ## Selenium Module
 
-Selenium module allows you to launch browser instances using a Deployment Provider.
+Selenium module allows you to launch browser instances.
 
 ```java
 SeleniumEphemeral seleniumEphemeral = new SeleniumEphemeral.Builder(deploymentContext)
@@ -22,3 +22,23 @@ SeleniumEphemeral can be configured with following parameters:
 | Firefox      | DesiredCapabilities.firefox() |
 | Chrome      | DesiredCapabilities.chrome()      |
 | PhantomJS | DesiredCapabilities.phantomjs()      |
+
+
+## Nginx Module
+
+Nginx module allows you to start HTTP servers in test.
+
+```java
+NginxEphemeral nginxEphemeral = new NginxEphemeral.Builder(deploymentContext)
+            .build()
+
+//Deploy and get Nginx ephemeral endpoint in the form of a URL object
+URL url = nginxEphemeral.get();
+
+//send HTTP request to Nginx server and verify response status code
+HttpClient client = HttpClientBuilder.create().build();
+HttpGet request = new HttpGet(url.toString());
+HttpResponse response = client.execute(request);
+Assert.assertEquals(200,response.getStatusLine().getStatusCode());
+
+```
