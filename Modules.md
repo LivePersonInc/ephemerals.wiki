@@ -42,3 +42,7 @@ HttpResponse response = client.execute(request);
 Assert.assertEquals(200,response.getStatusLine().getStatusCode());
 
 ```
+
+### Configuration
+
+- `staticContent`: Volume to mount as static content into Nginx server
