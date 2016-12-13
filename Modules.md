@@ -23,6 +23,34 @@ SeleniumEphemeral can be configured with following parameters:
 | Chrome      | DesiredCapabilities.chrome()      |
 | PhantomJS | DesiredCapabilities.phantomjs()      |
 
+- 'dimension': Defines screen resolution of display server 
+
+## Appium Module
+
+Appium module allows you to launch Appium Server and Android Emulator(SDK v19)
+
+```java
+SeleniumEphemeral seleniumEphemeral = new SeleniumEphemeral.Builder(deploymentContext)
+            .withDesiredCapabilities(DesiredCapabilities.firefox())
+            .build()
+
+RemoteWebDriver remoteWebDriver = seleniumEphemeral.get();
+remoteWebDriver.get("http://yahoo.com");
+```
+
+### Configuration
+
+SeleniumEphemeral can be configured with following parameters:
+
+- `desiredCapablities`: Defines browser type to be used
+
+| Browser Type | Desired Capabilities | 
+| ------------- |:-------------:|
+| Firefox      | DesiredCapabilities.firefox() |
+| Chrome      | DesiredCapabilities.chrome()      |
+| PhantomJS | DesiredCapabilities.phantomjs()      |
+
+- 'dimension': Defines screen resolution of display server 
 
 ## Nginx Module
 
