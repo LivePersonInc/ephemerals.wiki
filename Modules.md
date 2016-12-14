@@ -27,30 +27,21 @@ SeleniumEphemeral can be configured with following parameters:
 
 ## Appium Module
 
-Appium module allows you to launch Appium Server and Android Emulator(SDK v19)
+Appium module allows you to launch Appium Server and Android Emulator
 
 ```java
-SeleniumEphemeral seleniumEphemeral = new SeleniumEphemeral.Builder(deploymentContext)
-            .withDesiredCapabilities(DesiredCapabilities.firefox())
-            .build()
+AppiumAndroidEphemeral appiumAndroidEphemeral = AppiumAndroidEphemeral.Builder(deploymentContext)
+                    .withDesiredCapabilities(capabilities)
+                    .build());
 
-RemoteWebDriver remoteWebDriver = seleniumEphemeral.get();
-remoteWebDriver.get("http://yahoo.com");
+AndroidDriver remoteWebDriver = seleniumEphemeral.get();
 ```
 
 ### Configuration
 
-SeleniumEphemeral can be configured with following parameters:
+AppiumAndroidEphemeral can be configured with following parameters:
 
-- `desiredCapablities`: Defines browser type to be used
-
-| Browser Type | Desired Capabilities | 
-| ------------- |:-------------:|
-| Firefox      | DesiredCapabilities.firefox() |
-| Chrome      | DesiredCapabilities.chrome()      |
-| PhantomJS | DesiredCapabilities.phantomjs()      |
-
-- 'dimension': Defines screen resolution of display server 
+- `desiredCapablities`
 
 ## Nginx Module
 
